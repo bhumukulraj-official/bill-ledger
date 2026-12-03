@@ -1,0 +1,129 @@
+{
+  "repoName": "bill-ledger",
+  "lane": "bill",
+  "productName": "BillLedger",
+  "displayTitle": "BillLedger - GST Bill Register",
+  "sourceFolder": "nestlancer-documentation/projects/23-expenselens",
+  "stage": "planning",
+  "seedStatus": "not_seeded",
+  "notes": [
+    "Copied from the planning pack. No quote has been issued, no payment has been received, and no delivery has been accepted.",
+    "Request budget on the studio API is paise. Quote line items are rupees. Payment amounts are paise.",
+    "Assign a real Nestlancer client account before writing seed JSON. Do not mark this project completed in seed until handover evidence exists."
+  ],
+  "request": {
+    "title": "BillLedger - GST Bill Register",
+    "description": "Bill photos sit in a chat thread, so GST fields are retyped late and with mistakes. The original business claims are supplied assumptions, not independently validated market statistics.",
+    "buildConcept": "The operator types GST fields, optionally attaches a photo, applies a vendor category rule, and exports CSV.",
+    "intendedBuyer": "SMB / CA Firm",
+    "clientAccount": null,
+    "category": "webDevelopment",
+    "currency": "INR",
+    "budget": {
+      "proposedRupees": 22000,
+      "proposedPaise": 2200000,
+      "minPaise": 2200000,
+      "maxPaise": 2200000,
+      "flexible": false
+    },
+    "requirements": [
+      "F1: Enter up to 50 bills: vendor, date, GSTIN, taxable value, GST, and total. A photo may be attached for reference.",
+      "F2: Apply a category when the vendor name matches a rule the operator saved.",
+      "F3: Require the operator to confirm the row before export.",
+      "F4: Export confirmed rows to CSV."
+    ],
+    "timeline": null
+  },
+  "quote": {
+    "status": "not_issued",
+    "currency": "INR",
+    "taxPercentage": null,
+    "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
+    "totalRupees": 22000,
+    "totalPaise": 2200000,
+    "pilotLabel": "bounded pilot MVP",
+    "lineItems": [
+      {
+        "description": "Brief, prototype and provider feasibility",
+        "quantity": 1,
+        "unitPriceRupees": 4400,
+        "unitPricePaise": 440000
+      },
+      {
+        "description": "Implement the approved pilot workflow",
+        "quantity": 1,
+        "unitPriceRupees": 12100,
+        "unitPricePaise": 1210000
+      },
+      {
+        "description": "Acceptance tests and defect corrections",
+        "quantity": 1,
+        "unitPriceRupees": 3300,
+        "unitPricePaise": 330000
+      },
+      {
+        "description": "Deployment instructions and handover",
+        "quantity": 1,
+        "unitPriceRupees": 2200,
+        "unitPricePaise": 220000
+      }
+    ],
+    "schedule": {
+      "label": "50/50",
+      "advance": {
+        "when": "accepted quote/agreement",
+        "rupees": 11000,
+        "paise": 1100000
+      },
+      "final": {
+        "when": "agreed final review gate",
+        "rupees": 11000,
+        "paise": 1100000
+      }
+    },
+    "revisionsIncluded": null,
+    "requiresContract": null,
+    "validUntil": null,
+    "excludedScope": "OCR, model extraction, guaranteed GST validation, direct Tally writeback, unlimited bills, tax filing. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification."
+  },
+  "delivery": {
+    "status": "not_started",
+    "truthfulDescription": "proposed BillLedger pilot for SMB / CA Firm",
+    "gates": [
+      {
+        "id": "M1",
+        "name": "M1 — scope feasibility",
+        "evidence": "F1 inputs, sample data, access/permissions and provider sandbox success",
+        "clientApproval": "Owner approves bounded scope and baseline fixtures",
+        "status": "pending"
+      },
+      {
+        "id": "M2",
+        "name": "M2 — reviewable pilot",
+        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
+        "status": "pending"
+      },
+      {
+        "id": "M3",
+        "name": "M3 — handover",
+        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "clientApproval": "Named signatory records final acceptance",
+        "status": "pending"
+      }
+    ],
+    "goNoGo": [
+      "The operator types every amount. Software does not read the photo.",
+      "Unconfirmed rows are excluded from CSV.",
+      "Tally format must be supplied and tested by client."
+    ],
+    "repositoryUrl": null,
+    "deploymentUrl": null,
+    "acceptance": {
+      "signatory": null,
+      "date": null
+    },
+    "paymentsReceived": [],
+    "finalDelivery": null
+  }
+}
