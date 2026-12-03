@@ -1,6 +1,6 @@
 # Product requirements — BillLedger
 
-Status: approved for build. Budget envelope: ₹22,000.
+Status: approved for build. Budget envelope: ₹32,000.
 
 ## Business problem
 Bill photos sit in a chat thread, so GST fields are retyped late and with mistakes. The original business claims are supplied assumptions, not independently validated market statistics.

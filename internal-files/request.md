@@ -23,8 +23,8 @@ The operator types GST fields, optionally attaches a photo, applies a vendor cat
 - **F4:** Export confirmed rows to CSV.
 
 ## Budget the request would carry
-- Proposed: ₹22,000
-- Same amount in paise for `POST /requests`: 2200000
+- Proposed: ₹32,000
+- Same amount in paise for `POST /requests`: 3200000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set
