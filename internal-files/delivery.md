@@ -8,13 +8,14 @@ Current description: proposed BillLedger pilot for SMB / CA Firm
 | Gate | Evidence | Client approval | Status |
 |---|---|---|---|
 | M1 — scope feasibility | F1 inputs, sample data, access/permissions and provider sandbox success | Owner approves bounded scope and baseline fixtures | pending |
-| M2 — reviewable pilot | Demonstrate F1–F4 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
-| M3 — handover | Acceptance tests, repository/export, deployment instructions and restore evidence | Named signatory records final acceptance | pending |
+| M2 — reviewable pilot | Demonstrate F1–F5 and validation, exception, export-batch and failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
+| M3 — handover | Acceptance tests, repository/export, deployment instructions, backup/restore evidence and sanitized export batch/checksum records | Named signatory records final acceptance | pending |
 
 ## Go / no-go
 - The operator types every amount. Software does not read the photo.
-- Unconfirmed rows are excluded from CSV.
-- Tally format must be supplied and tested by client.
+- Unconfirmed or exception rows are excluded from CSV; the export batch must show matching control totals and checksum.
+- Tally/CSV format must be supplied and tested by the client.
+- Validation, duplicate and rounding policies must be approved before build; they are review aids, not tax/legal advice.
 
 ## Fill in after completion
 - Repository URL:

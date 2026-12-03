@@ -1,19 +1,23 @@
 # Scope and commercial plan — BillLedger
 
-**Approved scope and budget.** Price: **₹32,000**. Scope changes need a written change request.
+**Proposed bounded pilot, pending client acceptance.** Price: **₹32,000**. Scope changes need a written change request. The original request remains in `internal-files/request.md`; this file records the recommended pilot boundary after the delivery review.
 
 ## Included pilot
-1. **F1:** Enter up to 50 bills: vendor, date, GSTIN, taxable value, GST, and total. A photo may be attached for reference.
-2. **F2:** Apply a category when the vendor name matches a rule the operator saved.
-3. **F3:** Require the operator to confirm the row before export.
-4. **F4:** Export confirmed rows to CSV.
 
-One business, one operator unless a requirement explicitly needs branch/staff/end-user roles; one production environment; only the connectors and limits stated above. Where SCOPE differs from the broad portfolio tagline, this bounded pilot governs the proposal.
+1. **F1:** Enter up to 50 bills with the approved GST fields and an optional private reference photo.
+2. **F2:** Apply an operator-saved, ordered vendor-category rule; no match stays uncategorized.
+3. **F3:** Validate required fields, GSTIN format, tax arithmetic/rounding and likely duplicates; provide an exception queue, correction and revalidation.
+4. **F4:** Require operator confirmation for valid rows and return edited confirmed rows for revalidation.
+5. **F5:** Export confirmed rows to the approved CSV with batch ID, mapping version, row count, control totals, checksum and idempotent re-export.
+
+One business, one operator, one 50-bill register, one approved CSV mapping and one production environment. The operator types all amounts; the photo is reference only.
 
 ## Explicitly excluded / later phase
-OCR, model extraction, guaranteed GST validation, direct Tally writeback, unlimited bills, tax filing. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
+
+OCR, model extraction, government GST validation, direct Tally writeback, unlimited bills, tax filing and multi-client CA tenancy. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Provisional development allocation
+
 | Work package | Amount |
 |---|---:|
 | Brief, prototype and provider feasibility | ₹6,400 |
@@ -22,23 +26,24 @@ OCR, model extraction, guaranteed GST validation, direct Tally writeback, unlimi
 | Deployment instructions and handover | ₹3,200 |
 | **Total** | **₹32,000** |
 
-Allocation is illustrative, not a committed invoice breakdown. Taxes, hosting, domains, storage/video, SMS/WhatsApp, telephony, API subscriptions and payment transaction fees are **excluded provisionally and paid directly by the client**. Confirm tax-inclusive/exclusive treatment before issuing a quote. No recurring provider fee is implied to be included in this one-time budget.
+Allocation is illustrative, not a committed invoice breakdown. Taxes, hosting, domains, storage/video, SMS/WhatsApp, telephony, API subscriptions and payment transaction fees are excluded provisionally and paid directly by the client. Confirm tax-inclusive/exclusive treatment before issuing a quote. No recurring provider fee is implied to be included in this one-time budget.
 
 ## Proposed delivery gates
+
 | Gate | Work / evidence | Client approval |
 |---|---|---|
-| M1 — scope feasibility | F1 inputs, sample data, access/permissions and provider sandbox success | Owner approves bounded scope and baseline fixtures |
-| M2 — reviewable pilot | Demonstrate F1–F4 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections |
-| M3 — handover | Acceptance tests, repository/export, deployment instructions and restore evidence | Named signatory records final acceptance |
+| M1 — scope feasibility | CSV mapping, validation/rounding/duplicate policy, categories/rules, photo limits and representative fixtures confirmed | Owner approves the bounded scope and baseline fixtures |
+| M2 — reviewable pilot | F1–F5 demonstrated on staging with invalid GSTIN, arithmetic mismatch, duplicate, permission failure and failed export evidence | Owner reviews artifacts and requests in-scope corrections |
+| M3 — handover | Acceptance tests, repository/export, deployment instructions, backup/restore evidence and batch checksum verification | Named signatory records final acceptance |
 
-Payment proposal (negotiable): 50% ₹16,000 upon accepted quote/agreement; 50% ₹16,000 upon agreed final review gate. Payment rows are separate from technical milestones. Never mark funds received from a user screenshot alone.
+Payment proposal (negotiable): 50% ₹16,000 on accepted quote/agreement; 50% ₹16,000 on the agreed final review gate. Payment rows are separate from technical milestones. Never mark funds received from a user screenshot alone.
 
 ## Changes, timing and dependencies
-No delivery date is promised without provider approval and samples. Estimate duration after M1. New connectors, extra roles/branches, larger batch sizes or previously excluded promises require written change request with revised price/date; do not absorb them into this budget. Revision count, warranty length, maintenance pricing, cancellation/refund rules and IP transfer terms remain open commercial decisions, not assumed free services.
+
+No delivery date is promised until M1 confirms the mapping, policies and samples. Estimate duration after M1. OCR, new export formats, extra registers/roles, larger bill limits, direct accounting connectors or previously excluded promises require a written change request with revised price/date. Revision count, warranty length, maintenance pricing, cancellation/refund rules and IP transfer terms remain open commercial decisions, not assumed free services.
 
 ## Go / no-go conditions
-- The operator types every amount. Software does not read the photo.
-- Unconfirmed rows are excluded from CSV.
-- Tally format must be supplied and tested by client.
 
-If provider access is denied, stop and obtain approval for a manual/import fallback or re-quote; do not substitute unauthorized scraping, fabricated responses, fake paid transactions or an undocumented connector.
+- The operator types every amount; the software does not read the photo. Unconfirmed or exception rows are excluded from CSV.
+- The client must supply and test the CSV/Tally mapping before M2. Validation and duplicate checks are review aids, not tax/legal advice.
+- If the mapping or policy is not supplied, stop and resolve M1 rather than inventing GST, rounding or export behavior.

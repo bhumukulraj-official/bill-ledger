@@ -100,22 +100,23 @@
       {
         "id": "M2",
         "name": "M2 — reviewable pilot",
-        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "evidence": "Demonstrate F1–F5 and validation, exception, export-batch and failure handling on staging",
         "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
         "status": "pending"
       },
       {
         "id": "M3",
         "name": "M3 — handover",
-        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "evidence": "Acceptance tests, repository/export, deployment instructions, backup/restore evidence and sanitized export batch/checksum records",
         "clientApproval": "Named signatory records final acceptance",
         "status": "pending"
       }
     ],
     "goNoGo": [
       "The operator types every amount. Software does not read the photo.",
-      "Unconfirmed rows are excluded from CSV.",
-      "Tally format must be supplied and tested by client."
+      "Unconfirmed or exception rows are excluded from CSV; the export batch must show matching control totals and checksum.",
+      "Tally/CSV format must be supplied and tested by the client.",
+      "Validation, duplicate and rounding policies must be approved before build; they are review aids, not tax/legal advice."
     ],
     "repositoryUrl": null,
     "deploymentUrl": null,

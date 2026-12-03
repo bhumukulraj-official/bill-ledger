@@ -1,38 +1,48 @@
 # Product requirements — BillLedger
 
-Status: approved for build. Budget envelope: ₹32,000.
+Status: proposed for client confirmation. Budget envelope: ₹32,000. BRD, per-feature behavior and open decisions: `PILOT_SPEC.md`.
 
-## Business problem
-Bill photos sit in a chat thread, so GST fields are retyped late and with mistakes. The original business claims are supplied assumptions, not independently validated market statistics.
+## Business need
+
+Bill photos sit in a chat thread, so GST fields are retyped late and with mistakes. The pilot must reduce correction and review effort without pretending to read the photo or provide tax advice.
 
 ## Users and intended result
-- **Business owner/operator:** SMB / CA Firm; approves settings, outputs and exceptions.
-- **End user/data subject:** the customer, member, applicant, signer or other affected person where the workflow requires one. Exact permissions and consent are confirmed at kickoff; no public signup by default.
+
+- **Business owner/accountant (Operator):** SMB / CA Firm; enters bills, manages rules, corrects exceptions, confirms valid rows and exports batches.
+- **Worker/service:** validates and renders exports but cannot confirm bills or resolve exceptions.
+- **Public/end users:** no access and no public signup. See `PILOT_SPEC.md` for the permission matrix.
 
 ## Pilot functional requirements
-1. **F1:** Enter up to 50 bills: vendor, date, GSTIN, taxable value, GST, and total. A photo may be attached for reference.
-2. **F2:** Apply a category when the vendor name matches a rule the operator saved.
-3. **F3:** Require the operator to confirm the row before export.
-4. **F4:** Export confirmed rows to CSV.
+
+1. **F1:** Enter up to 50 bills: vendor, date, GSTIN, taxable value, GST and total, with an optional private reference photo.
+2. **F2:** Apply a category when the vendor name matches an operator-saved, ordered rule; no match stays uncategorized.
+3. **F3:** Validate required fields, GSTIN format, tax arithmetic/rounding and likely duplicates; show an exception queue and let the operator correct and revalidate.
+4. **F4:** Require the operator to confirm each valid row; editing a confirmed row returns it for revalidation.
+5. **F5:** Export confirmed rows to the client-approved CSV with an export batch, row count, control totals, checksum and safe idempotent re-export.
 
 ## Main user journey
-The operator opens the seeded preview, completes one case on screen, checks the result, and confirms it in history. A failed save or export stays visible for retry. The preview calls no language, speech, vision, or image model.
 
-Domain lifecycle proposal: `entered → categorized → confirmed → exported`.
+The operator enters a bill and optional photo, sees the proposed category, and runs deterministic validation. A clean bill becomes ready to confirm; an invalid or likely duplicate bill shows the exact issue and remains blocked until the operator corrects it or records a reasoned override. The operator confirms valid rows, selects the approved CSV mapping and exports a batch. The batch shows row count, control totals and checksum; a failed export remains retryable without changing confirmed bills. A failed save, validation or export stays visible for retry.
+
+Domain lifecycle proposal: `entered → categorized → validated → confirmed → exported`, with `needs_correction` and failed-export branches.
 
 ## Acceptance and success evidence
-- Demonstrate F1–F4 using client-approved synthetic fixtures and retain sanitized evidence in the handover checklist.
-- Validate one normal case, one invalid input, one permission failure and one provider failure before go-live. See TESTING_STRATEGY.md for feature-specific checks.
-- No unsupported claims of accuracy, legal/tax compliance, saved costs, revenue uplift or production performance. Agree numeric targets using a real representative pilot dataset before acceptance.
-- For asynchronous actions, show queued/failed/retry state rather than an incorrect success message. No silent data loss or duplicate external action on a retried input.
+
+- Demonstrate F1–F5 using the pass/fail cases in `../engineering/TESTING_STRATEGY.md` and retain sanitized evidence in the handover checklist.
+- Prove invalid GSTIN, mismatched totals, likely duplicate, permission failure, failed validation and failed export before go-live. Unconfirmed or exception rows must not appear in CSV.
+- Prove rupee/paise integrity through save/read/export and prove that retrying one batch does not duplicate rows.
+- No unsupported claims of OCR, government GST validation, tax compliance, Tally compatibility or saved time. Agree numeric targets using a client-approved representative register before acceptance.
 
 ## Dependencies and launch constraints
-- The operator types every amount. Software does not read the photo.
-- Unconfirmed rows are excluded from CSV.
-- Tally format must be supplied and tested by client.
+
+- The client supplies the CSV/Tally mapping, GSTIN/rounding/duplicate policy, approved categories, initial rules and representative synthetic bills (`PILOT_SPEC.md` §3).
+- The operator types every amount. Software does not read the photo. OCR, model extraction, guaranteed GST validation, direct Tally writeback, unlimited bills and tax filing are excluded.
+- Validation and duplicate checks are review aids, not legal/tax advice.
 
 ## Non-functional baseline
-Use HTTPS, server-side secrets, least-privileged operator access, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens where a web UI is included. Baseline workload is one business and the explicit limits above, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
+
+Use HTTPS, server-side secrets, least-privileged operator access, private photo storage, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens. Baseline workload is one business and 50 bills, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
 
 ## Decisions required before build
-Confirm actual client, user roles, permission matrix, sample inputs, provider eligibility, allowed data processing region, consent/retention policy, expected volume and acceptance signatory. Confirm whether original claims deferred by SCOPE.md need a separately priced phase.
+
+See `PILOT_SPEC.md` §3. BL-01 through BL-06 and BL-08 are unresolved build/acceptance blockers; BL-09 is a commercial gate. BL-07 records the resolved decision to include validation/exception handling and a verifiable export batch at ₹32,000.
