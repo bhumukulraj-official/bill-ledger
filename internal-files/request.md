@@ -14,13 +14,14 @@ BillLedger - GST Bill Register
 Bill photos sit in a chat thread, so GST fields are retyped late and with mistakes. The original business claims are supplied assumptions, not independently validated market statistics.
 
 ## Build concept
-The operator types GST fields, optionally attaches a photo, applies a vendor category rule, and exports CSV.
+The operator types GST fields, optionally attaches a private reference photo, applies a vendor category rule, resolves validation/duplicate exceptions, confirms valid rows and exports a checksum-verified CSV batch.
 
 ## Requirements
-- **F1:** Enter up to 50 bills: vendor, date, GSTIN, taxable value, GST, and total. A photo may be attached for reference.
-- **F2:** Apply a category when the vendor name matches a rule the operator saved.
-- **F3:** Require the operator to confirm the row before export.
-- **F4:** Export confirmed rows to CSV.
+- **F1:** Enter up to 50 bills with the approved GST fields and an optional private reference photo.
+- **F2:** Apply an operator-saved, ordered vendor-category rule; no match stays uncategorized.
+- **F3:** Validate required fields, GSTIN format, tax arithmetic/rounding and likely duplicates; provide an exception queue, correction and revalidation.
+- **F4:** Require operator confirmation for valid rows and return edited confirmed rows for revalidation.
+- **F5:** Export confirmed rows to the approved CSV with batch ID, mapping version, row count, control totals, checksum and idempotent re-export.
 
 ## Budget the request would carry
 - Proposed: ₹32,000
